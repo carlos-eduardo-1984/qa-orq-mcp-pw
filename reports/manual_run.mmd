@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	select_version(select_version)
+	run_tests(run_tests)
+	review_scripts(review_scripts)
+	stop_on_failure(stop_on_failure)
+	build_report(build_report)
+	deploy_github(deploy_github)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> select_version;
+	build_report -.-> __end__;
+	build_report -.-> deploy_github;
+	review_scripts --> run_tests;
+	run_tests -.-> build_report;
+	run_tests -.-> review_scripts;
+	run_tests -.-> stop_on_failure;
+	select_version --> run_tests;
+	deploy_github --> __end__;
+	stop_on_failure --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

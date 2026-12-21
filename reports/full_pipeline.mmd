@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	analyze_jira(analyze_jira)
+	map_selectors(map_selectors)
+	create_playwright_scripts(create_playwright_scripts)
+	execute_tests(execute_tests)
+	check_pass_rate(check_pass_rate)
+	review_scripts(review_scripts)
+	build_metrics_report(build_metrics_report)
+	success_message(success_message)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> analyze_jira;
+	analyze_jira -.-> __end__;
+	analyze_jira -.-> map_selectors;
+	build_metrics_report --> success_message;
+	check_pass_rate -.-> build_metrics_report;
+	check_pass_rate -.-> review_scripts;
+	create_playwright_scripts --> execute_tests;
+	execute_tests --> check_pass_rate;
+	map_selectors --> create_playwright_scripts;
+	review_scripts --> execute_tests;
+	success_message --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
