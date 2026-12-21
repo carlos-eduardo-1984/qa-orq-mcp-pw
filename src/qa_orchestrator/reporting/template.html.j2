@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Report {{ version }}</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--fg:#1c2330;--mut:#667085;--bd:#e4e7ec;--ok:#2e9e5b;--ko:#d64545;--sk:#e0a82e}
+  @media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e8ebf0;--mut:#98a2b3;--bd:#2a3140}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1100px;margin:0 auto;padding:24px}
+  h1{margin:0 0 4px} .sub{color:var(--mut);margin-bottom:20px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+  .kpi b{font-size:28px;display:block}
+  .kpi span{color:var(--mut);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+  .PASS{color:var(--ok)} .FAIL{color:var(--ko)} .SKIP{color:var(--sk)}
+  pre{white-space:pre-wrap;margin:0;font-size:13px}
+  h2{margin:28px 0 12px}
+  .chart{position:relative;height:280px}
+</style>
+</head>
+<body><main>
+<h1>Test Quality Report</h1>
+<div class="sub">Version {{ version }} · project {{ project }} · generated at {{ generated }}</div>
+
+<div class="grid">
+  <div class="card kpi"><b>{{ m.total }}</b><span>tests</span></div>
+  <div class="card kpi"><b class="{{ 'PASS' if m.pass_rate >= 90 else 'FAIL' }}">{{ m.pass_rate }}%</b><span>pass rate</span></div>
+  <div class="card kpi"><b>{{ m.status.FAIL }}</b><span>failures</span></div>
+  <div class="card kpi"><b>{{ m.total_seconds }}s</b><span>total time (average {{ m.avg_seconds }}s)</span></div>
+</div>
+
+<h2>Charts</h2>
+<div class="grid">
+  <div class="card"><h3>Overall result</h3><div class="chart"><canvas id="pStatus"></canvas></div></div>
+  <div class="card"><h3>Execution time by requirement</h3><div class="chart"><canvas id="pTime"></canvas></div></div>
+  <div class="card"><h3>Failures by requirement</h3><div class="chart"><canvas id="pFail"></canvas></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Time by test (s)</h3><div class="chart" style="height:{{ [280, m.tests|length * 22]|max }}px"><canvas id="bTests"></canvas></div></div>
+
+<h2>Requirements</h2>
+<div class="card"><table>
+<tr><th>Requirement</th><th>Summary</th><th>Tests</th><th>PASS</th><th>FAIL</th><th>SKIP</th><th>Pass %</th><th>Time</th></tr>
+{% for r in m.requirements %}
+<tr><td><b>{{ r.key }}</b></td><td>{{ r.summary }}</td><td>{{ r.total }}</td>
+<td class="PASS">{{ r.pass }}</td><td class="FAIL">{{ r.fail }}</td><td class="SKIP">{{ r.skip }}</td>
+<td>{{ r.pass_rate }}%</td><td>{{ r.seconds }}s</td></tr>
+{% endfor %}
+</table></div>
+
+<h2>Test cases</h2>
+<div class="card"><table>
+<tr><th>Key</th><th>Description</th><th>Status</th><th>Time</th></tr>
+{% for t in m.tests %}
+<tr><td><b>{{ t.key }}</b></td><td>{{ t.description }}</td>
+<td class="{{ t.status }}">{{ t.status }}</td><td>{{ t.seconds }}s</td></tr>
+{% endfor %}
+</table></div>
+
+<h2>Failures by requirement</h2>
+{% set any_fail = m.requirements|selectattr('failures')|list %}
+{% if not any_fail %}<div class="card">No failures in this run.</div>{% endif %}
+{% for r in any_fail %}
+<div class="card" style="margin-bottom:12px">
+  <h3>{{ r.key }} <small style="color:var(--mut)">{{ r.summary }}</small></h3>
+  <table><tr><th>Test</th><th>Failure description</th><th>Time</th></tr>
+  {% for f in r.failures %}<tr><td>{{ f.test }}</td><td><pre>{{ f.message }}</pre></td><td>{{ f.seconds }}s</td></tr>{% endfor %}
+  </table>
+</div>
+{% endfor %}
+
+<script>
+const m = {{ m | tojson }};
+const C = {ok:'#2e9e5b', ko:'#d64545', sk:'#e0a82e'};
+const palette = ['#4c78a8','#f58518','#54a24b','#b279a2','#e45756','#72b7b2','#eeca3b','#9d755d','#bab0ac','#ff9da6'];
+new Chart(pStatus, {type:'pie', data:{labels:['Passed','Failed','Skipped'],
+  datasets:[{data:[m.status.PASS,m.status.FAIL,m.status.SKIP], backgroundColor:[C.ok,C.ko,C.sk]}]}});
+new Chart(pTime, {type:'pie', data:{labels:m.requirements.map(r=>r.key),
+  datasets:[{data:m.requirements.map(r=>r.seconds), backgroundColor:palette}]}});
+const withFail = m.requirements.filter(r=>r.fail>0);
+new Chart(pFail, {type:'pie', data:{labels:withFail.length?withFail.map(r=>r.key):['No failures'],
+  datasets:[{data:withFail.length?withFail.map(r=>r.fail):[1], backgroundColor:withFail.length?palette:[C.ok]}]}});
+new Chart(bTests, {type:'bar', data:{labels:m.tests.map(t=>t.name),
+  datasets:[{data:m.tests.map(t=>t.seconds), backgroundColor:m.tests.map(t=>t.status=='PASS'?C.ok:t.status=='FAIL'?C.ko:C.sk)}]},
+  options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}}});
+</script>
+</main></body></html>
