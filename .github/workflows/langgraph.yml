@@ -70,8 +70,8 @@ jobs:
           GITHUB_REPO: ${{ secrets.GITHUB_REPO }}
           GITHUB_BASE_BRANCH: ${{ secrets.GITHUB_BASE_BRANCH }}
           LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
-          BASE_URL: ${{ secrets.BASE_URL }}
-          API_URL: ${{ secrets.API_URL }}
+          BASE_URL: ${{ vars.BASE_URL }}
+          API_URL: ${{ vars.API_URL }}
           JIRA_PROJECT: ${{ vars.JIRA_PROJECT }}
           JIRA_LABEL: ${{ vars.JIRA_LABEL }}
                     
