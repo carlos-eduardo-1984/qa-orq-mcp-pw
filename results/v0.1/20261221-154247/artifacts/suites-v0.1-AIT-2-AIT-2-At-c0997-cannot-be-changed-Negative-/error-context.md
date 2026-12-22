@@ -1,0 +1,279 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: suites\v0.1\AIT-2.spec.ts >> AIT-2 >> Attempt to edit a read-only field and verify the content cannot be changed (Negative)
+- Location: suites\v0.1\AIT-2.spec.ts:61:7
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - navigation "Main navigation" [ref=e3]:
+    - generic [ref=e4]:
+      - link "QA Playground home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: QA Playground
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link "Home" [ref=e10] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=e11]:
+          - link "Practice" [ref=e12] [cursor=pointer]:
+            - /url: /practice
+        - listitem [ref=e13]:
+          - link "Demo Apps" [ref=e14] [cursor=pointer]:
+            - /url: /demo
+        - listitem [ref=e15]:
+          - link "Challenges" [ref=e16] [cursor=pointer]:
+            - /url: /challenges
+        - listitem [ref=e17]:
+          - link "Blogs" [ref=e18] [cursor=pointer]:
+            - /url: /blog
+      - generic [ref=e19]:
+        - button "Switch to dark mode" [ref=e20] [cursor=pointer]
+        - link "Log in / Sign up" [ref=e24] [cursor=pointer]:
+          - /url: /auth/sign-in
+  - main [ref=e25]:
+    - generic [ref=e28]:
+      - generic [ref=e30]:
+        - navigation "Breadcrumb" [ref=e31]:
+          - generic [ref=e32]:
+            - link "Home" [ref=e33] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e34]: /
+          - generic [ref=e35]:
+            - link "Practice" [ref=e36] [cursor=pointer]:
+              - /url: /practice
+            - generic [ref=e37]: /
+          - generic [ref=e38]: Input Fields
+        - generic [ref=e40]:
+          - heading "Input Field Automation Practice" [level=1] [ref=e41]
+          - paragraph [ref=e42]: Master text input interactions in Selenium, Playwright & Cypress — typing, appending with Tab, reading values, clearing fields, and detecting disabled & readonly states.
+          - generic [ref=e43]:
+            - generic [ref=e44]:
+              - generic [aria-hidden] [ref=e45]: "01"
+              - text: Beginner
+            - generic [ref=e46]: 8 min
+            - generic [ref=e47]: 6 scenarios
+            - generic [ref=e48]: 12 test cases
+      - generic [ref=e49]:
+        - tablist "Practice page tabs" [ref=e50]:
+          - generic [ref=e51]:
+            - tab "Practice 6" [selected] [ref=e52]:
+              - generic [ref=e55]: Practice
+              - generic [ref=e56]: "6"
+            - tab "Test Cases 12" [ref=e57]:
+              - generic [ref=e61]: Test Cases
+              - generic [ref=e62]: "12"
+            - tab "Learn" [ref=e63]
+        - tabpanel "Practice 6" [ref=e67]:
+          - generic [ref=e69]:
+            - region "Interactive Scenarios" [ref=e70]:
+              - paragraph [ref=e71]: Interactive Scenarios
+              - generic [ref=e72]:
+                - generic [ref=e73]:
+                  - generic [ref=e74]:
+                    - generic [ref=e75]: S01
+                    - generic [ref=e76]: Type a Movie Name
+                  - generic [ref=e78]:
+                    - textbox "Movie name" [ref=e79]:
+                      - /placeholder: Enter a movie name…
+                    - button "Submit" [ref=e80] [cursor=pointer]
+                    - generic [ref=e81]: No input yet
+                    - button "💡 Show Hint" [ref=e82]
+                - generic [ref=e83]:
+                  - generic [ref=e84]:
+                    - generic [ref=e85]: S02
+                    - generic [ref=e86]: Append Text & Press Tab
+                  - generic [ref=e88]:
+                    - textbox "Append text and press Tab" [ref=e89]: Avengers
+                    - generic [ref=e90]: "Current value: Avengers"
+                    - button "💡 Show Hint" [ref=e91]
+                - generic [ref=e92]:
+                  - generic [ref=e93]:
+                    - generic [ref=e94]: S03
+                    - generic [ref=e95]: Read the Field Value
+                  - generic [ref=e97]:
+                    - textbox "Field with a value to read" [ref=e98]: The Matrix
+                    - button "Read Value" [ref=e99] [cursor=pointer]
+                    - generic [ref=e100]: "Value: —"
+                    - button "💡 Show Hint" [ref=e101]
+                - generic [ref=e102]:
+                  - generic [ref=e103]:
+                    - generic [ref=e104]: S04
+                    - generic [ref=e105]: Clear the Field
+                  - generic [ref=e107]:
+                    - textbox "Field to clear" [ref=e108]: Inception
+                    - button "Clear" [ref=e109] [cursor=pointer]
+                    - generic [ref=e110]: "Field contains: Inception"
+                    - button "💡 Show Hint" [ref=e111]
+                - generic [ref=e112]:
+                  - generic [ref=e113]:
+                    - generic [ref=e114]: S05
+                    - generic [ref=e115]: Disabled Input Field
+                    - generic [ref=e116]: DISABLED
+                  - generic [ref=e118]:
+                    - textbox "Disabled input" [disabled] [ref=e119]: You can't type here
+                    - generic [ref=e120]: Input is disabled — typing is blocked
+                    - button "💡 Show Hint" [ref=e121]
+                - generic [ref=e122]:
+                  - generic [ref=e123]:
+                    - generic [ref=e124]: S06
+                    - generic [ref=e125]: Readonly Input Field
+                    - generic [ref=e126]: READONLY
+                  - generic [ref=e128]:
+                    - textbox "Readonly input" [ref=e129]: Read-only content
+                    - generic [ref=e130]: Readonly — value can be read but not edited
+                    - button "💡 Show Hint" [ref=e131]
+            - complementary [ref=e132]:
+              - generic [ref=e133]:
+                - generic [ref=e134]:
+                  - generic [ref=e135]: Your Progress
+                  - generic [ref=e136]: 0 / 6
+                - generic [ref=e137]:
+                  - progressbar "Practice progress"
+                - generic [ref=e138]:
+                  - generic [ref=e139]:
+                    - generic [aria-hidden] [ref=e140]: ✓
+                    - generic [ref=e141]: Type a Movie Name
+                  - generic [ref=e142]:
+                    - generic [aria-hidden] [ref=e143]: ✓
+                    - generic [ref=e144]: Append Text & Press Tab
+                  - generic [ref=e145]:
+                    - generic [aria-hidden] [ref=e146]: ✓
+                    - generic [ref=e147]: Read the Field Value
+                  - generic [ref=e148]:
+                    - generic [aria-hidden] [ref=e149]: ✓
+                    - generic [ref=e150]: Clear the Field
+                  - generic [ref=e151]:
+                    - generic [aria-hidden] [ref=e152]: ✓
+                    - generic [ref=e153]: Disabled Input Field
+                  - generic [ref=e154]:
+                    - generic [aria-hidden] [ref=e155]: ✓
+                    - generic [ref=e156]: Readonly Input Field
+              - generic [ref=e157]:
+                - generic [ref=e158]: What You'll Learn
+                - generic [ref=e163]:
+                  - generic [ref=e164]:
+                    - button "Selenium" [ref=e165]
+                    - button "Playwright" [ref=e166]
+                    - button "Cypress" [ref=e167]
+                  - generic [ref=e168]:
+                    - generic [ref=e169]: Selenium (Java)
+                    - list [ref=e170]:
+                      - listitem [ref=e171]:
+                        - code [ref=e173]: sendKeys()
+                      - listitem [ref=e174]:
+                        - code [ref=e176]: clear()
+                      - listitem [ref=e177]:
+                        - code [ref=e179]: getAttribute("value")
+                      - listitem [ref=e180]:
+                        - code [ref=e182]: isEnabled()
+                      - listitem [ref=e183]:
+                        - code [ref=e185]: getAttribute("readonly")
+                  - generic [ref=e186]: Tutorial video coming soon
+              - link "🖱️ Buttons Click, double-click, right-click, and disabled states ›" [ref=e193] [cursor=pointer]:
+                - /url: /practice/buttons
+                - generic [ref=e194]: 🖱️
+                - generic [ref=e195]:
+                  - generic [ref=e196]: Buttons
+                  - generic [ref=e197]: Click, double-click, right-click, and disabled states
+                - generic [ref=e198]: ›
+  - contentinfo [ref=e199]:
+    - generic [ref=e200]:
+      - generic [ref=e201]:
+        - generic [ref=e202]:
+          - link "QA Playground home" [ref=e203] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e205]: QA Playground
+          - paragraph [ref=e206]: A purpose-built platform for QA engineers. Learn Selenium, Playwright and Cypress through practice on real UI elements, demo apps. Rehearse interviews with AI agents, and track every job application through to the offer.
+          - list "Social links" [ref=e207]:
+            - listitem [ref=e208]:
+              - link "YouTube" [ref=e209] [cursor=pointer]:
+                - /url: https://youtube.com
+            - listitem [ref=e212]:
+              - link "GitHub" [ref=e213] [cursor=pointer]:
+                - /url: https://github.com/kundalik-dev
+            - listitem [ref=e216]:
+              - link "X / Twitter" [ref=e217] [cursor=pointer]:
+                - /url: https://x.com
+            - listitem [ref=e220]:
+              - link "Telegram" [ref=e221] [cursor=pointer]:
+                - /url: https://t.me
+        - generic [ref=e224]:
+          - generic [ref=e225]: Platform
+          - list [ref=e226]:
+            - listitem [ref=e227]:
+              - link "Practice Elements" [ref=e228] [cursor=pointer]:
+                - /url: /practice
+            - listitem [ref=e229]:
+              - link "AI Mock Interviews" [ref=e230] [cursor=pointer]:
+                - /url: /interview-practice
+            - listitem [ref=e231]:
+              - link "Job Hub & CRM" [ref=e232] [cursor=pointer]:
+                - /url: /job-crm
+            - listitem [ref=e233]:
+              - link "Bank Demo" [ref=e234] [cursor=pointer]:
+                - /url: /demo/bank
+            - listitem [ref=e235]:
+              - link "Dashboard" [ref=e236] [cursor=pointer]:
+                - /url: /dashboard
+            - listitem [ref=e237]:
+              - link "QA Tools" [ref=e238] [cursor=pointer]:
+                - /url: /qa-tools
+        - generic [ref=e239]:
+          - generic [ref=e240]: Learn
+          - list [ref=e241]:
+            - listitem [ref=e242]:
+              - link "Blog & Tutorials" [ref=e243] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e244]:
+              - link "Resources" [ref=e245] [cursor=pointer]:
+                - /url: /resources
+            - listitem [ref=e246]:
+              - link "Interview Questions" [ref=e247] [cursor=pointer]:
+                - /url: /interview-questions
+            - listitem [ref=e248]:
+              - link "Automation Framework" [ref=e249] [cursor=pointer]:
+                - /url: https://github.com/kundalik5545/QA_PlayGround_Automation_Framework
+        - generic [ref=e250]:
+          - generic [ref=e251]: Company
+          - list [ref=e252]:
+            - listitem [ref=e253]:
+              - link "About Us" [ref=e254] [cursor=pointer]:
+                - /url: /about-us
+            - listitem [ref=e255]:
+              - link "Contact" [ref=e256] [cursor=pointer]:
+                - /url: /contact-us
+            - listitem [ref=e257]:
+              - link "Report an Issue" [ref=e258] [cursor=pointer]:
+                - /url: https://github.com/kundalik-dev/qaplayground-support/issues
+            - listitem [ref=e259]:
+              - link "Privacy Policy" [ref=e260] [cursor=pointer]:
+                - /url: /privacy-policy
+            - listitem [ref=e261]:
+              - link "Login" [ref=e262] [cursor=pointer]:
+                - /url: /auth/sign-in
+      - generic [ref=e263]:
+        - generic [ref=e264]:
+          - text: © 2026 QA Playground. Built by
+          - link "Kundalik Jadhav" [ref=e265] [cursor=pointer]:
+            - /url: https://github.com/kundalik-dev
+          - text: "- Pune, India 🇮🇳"
+        - generic [ref=e266]: All rights reserved.
+  - alert [ref=e267]
+  - button "Send feedback or report an issue" [ref=e268] [cursor=pointer]
+```

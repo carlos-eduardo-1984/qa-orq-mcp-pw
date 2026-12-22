@@ -1,0 +1,875 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\workspace\\ai\\qa-orch-mcp-pw\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "suites/v0.1",
+      "--reporter=json",
+      "--output",
+      "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts",
+      "--workers",
+      "50%"
+    ],
+    "rootDir": "C:/workspace/ai/qa-orch-mcp-pw",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/workspace/ai/qa-orch-mcp-pw/results/v0.1/20261221-154247/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/workspace/ai/qa-orch-mcp-pw",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "",
+        "testDir": "C:\\workspace\\ai\\qa-orch-mcp-pw",
+        "snapshotDir": "C:\\workspace\\ai\\qa-orch-mcp-pw",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {},
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "suites\\v0.1\\AIT-2.spec.ts",
+      "file": "suites/v0.1/AIT-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "AIT-2",
+          "file": "suites/v0.1/AIT-2.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Type 'Interstellar' into the text field and verify the field displays 'Interstellar' (Positive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1344,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:48.361Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-a94d148bb95d485e859a",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "Submit the form after typing 'Interstellar' and verify the confirmation message 'You entered: Interstellar' appears (Positive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2018,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:49.836Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-4b3396be07096f9fc529",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 11,
+              "column": 7
+            },
+            {
+              "title": "Verify that the grey hint text disappears immediately when typing starts in an empty field (Positive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1482,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:51.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-a4f8cccad9f9a9a61fec",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 20,
+              "column": 7
+            },
+            {
+              "title": "Start with a field containing 'Avengers', append ' Endgame', and verify the field contains 'Avengers Endgame' (Positive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:53.370Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-0fc209de29068614ec84",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 29,
+              "column": 7
+            },
+            {
+              "title": "Type into a field, press the Tab key to leave the field, and verify the current value reflects the entered text (Positive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 920,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:54.682Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-3c82125e9e9a70ec4715",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 38,
+              "column": 7
+            },
+            {
+              "title": "Read a filled-in value using the 'Read Value' function and verify it matches the expected text such as 'Value: The Matrix' (Positive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:55.613Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-56fc5ebff85cf15a103c",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 46,
+              "column": 7
+            },
+            {
+              "title": "Attempt to type into a disabled field and verify it remains unavailable and unmodified (Negative)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 888,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:56.739Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-58ea9372e9c5fa9265b1",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 55,
+              "column": 7
+            },
+            {
+              "title": "Attempt to edit a read-only field and verify the content cannot be changed (Negative)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30074,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:57.638Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-2-AIT-2-At-c0997-cannot-be-changed-Negative-\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-6990bed0b3fd8b93a045",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 61,
+              "column": 7
+            },
+            {
+              "title": "Verify that a read-only field displays a non-empty, visible value (Edge)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 973,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:43:28.330Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-254a0210119c038148a3",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 69,
+              "column": 7
+            },
+            {
+              "title": "Modify input field values, reload the page, and verify that changes are undone and original values are restored (Edge)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1286,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:43:29.465Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ac24790b06fb6164eb6-ec1760b3cc49f8684963",
+              "file": "suites/v0.1/AIT-2.spec.ts",
+              "line": 77,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "suites\\v0.1\\AIT-3.spec.ts",
+      "file": "suites/v0.1/AIT-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "AIT-3",
+          "file": "suites/v0.1/AIT-3.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "GET /comments returns 200 OK and JSON payload (Positive)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 210,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:10:31",
+                        "location": {
+                          "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                          "column": 31,
+                          "line": 10
+                        },
+                        "snippet": "\u001b[0m \u001b[90m  8 |\u001b[39m       headers\u001b[33m:\u001b[39m { \u001b[33mAccept\u001b[39m\u001b[33m:\u001b[39m \u001b[32m\"application/json\"\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m  9 |\u001b[39m     })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 10 |\u001b[39m     expect(response\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 11 |\u001b[39m     expect(response\u001b[33m.\u001b[39mheaders()[\u001b[32m\"content-type\"\u001b[39m])\u001b[33m.\u001b[39mtoContain(\u001b[32m\"application/json\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 13 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                            "column": 31,
+                            "line": 10
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n\n   8 |       headers: { Accept: \"application/json\" },\n   9 |     });\n> 10 |     expect(response.status()).toBe(200);\n     |                               ^\n  11 |     expect(response.headers()[\"content-type\"]).toContain(\"application/json\");\n  12 |   });\n  13 |\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:10:31"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:48.361Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-3-AIT-3-GE-09754--and-JSON-payload-Positive-\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                        "column": 31,
+                        "line": 10
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "eec3a7a8cd19fde575de-01bc1f671d739e59c63d",
+              "file": "suites/v0.1/AIT-3.spec.ts",
+              "line": 6,
+              "column": 7
+            },
+            {
+              "title": "Verify every comment object has all required fields: postId, id, name, email, body (Positive)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 132,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:19:37",
+                        "location": {
+                          "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                          "column": 37,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 17 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     \u001b[36mconst\u001b[39m comments \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m     expect(\u001b[33mArray\u001b[39m\u001b[33m.\u001b[39misArray(comments))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m     expect(comments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m\n \u001b[90m 22 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m comment \u001b[36mof\u001b[39m comments) {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                            "column": 37,
+                            "line": 19
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  17 |     });\n  18 |     const comments = await response.json();\n> 19 |     expect(Array.isArray(comments)).toBe(true);\n     |                                     ^\n  20 |     expect(comments.length).toBeGreaterThan(0);\n  21 |\n  22 |     for (const comment of comments) {\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:19:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:49.013Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-3-AIT-3-Ve-ec934-d-name-email-body-Positive-\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                        "column": 37,
+                        "line": 19
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "eec3a7a8cd19fde575de-6eb39fe725bb62d02c4c",
+              "file": "suites/v0.1/AIT-3.spec.ts",
+              "line": 14,
+              "column": 7
+            },
+            {
+              "title": "Search the list of comments for \"Nikita@garfield.biz\" and ensure at least one comment matches (Positive)",
+              "ok": false,
+              "tags": [
+                "garfield.biz\""
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 250,
+                      "error": {
+                        "message": "TypeError: comments.filter is not a function",
+                        "stack": "TypeError: comments.filter is not a function\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:36:39",
+                        "location": {
+                          "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                          "column": 39,
+                          "line": 36
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 34 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m     \u001b[36mconst\u001b[39m comments \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m     \u001b[36mconst\u001b[39m matchingComments \u001b[33m=\u001b[39m comments\u001b[33m.\u001b[39mfilter((c\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39memail \u001b[33m===\u001b[39m \u001b[32m\"Nikita@garfield.biz\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect(matchingComments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                            "column": 39,
+                            "line": 36
+                          },
+                          "message": "TypeError: comments.filter is not a function\n\n  34 |     });\n  35 |     const comments = await response.json();\n> 36 |     const matchingComments = comments.filter((c: any) => c.email === \"Nikita@garfield.biz\");\n     |                                       ^\n  37 |     expect(matchingComments.length).toBeGreaterThan(0);\n  38 |   });\n  39 |\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:36:39"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:49.758Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-3-AIT-3-Se-90fd0-e-comment-matches-Positive-\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                        "column": 39,
+                        "line": 36
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "eec3a7a8cd19fde575de-a1ce0f2f00546bd222c2",
+              "file": "suites/v0.1/AIT-3.spec.ts",
+              "line": 31,
+              "column": 7
+            },
+            {
+              "title": "Verify the total count of comments returned in the list is exactly 500 (Edge)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 184,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m500\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m500\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:45:29",
+                        "location": {
+                          "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                          "column": 29,
+                          "line": 45
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 43 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mconst\u001b[39m comments \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     expect(comments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m\n \u001b[90m 48 |\u001b[39m   test(\u001b[32m\"Confirm the list is not empty, then verify \\\"naoexiste@teste.com\\\" is absent from the comments list (Negative)\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ request }) \u001b[33m=>\u001b[39m {\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                            "column": 29,
+                            "line": 45
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m500\u001b[39m\nReceived: \u001b[31mundefined\u001b[39m\n\n  43 |     });\n  44 |     const comments = await response.json();\n> 45 |     expect(comments.length).toBe(500);\n     |                             ^\n  46 |   });\n  47 |\n  48 |   test(\"Confirm the list is not empty, then verify \\\"naoexiste@teste.com\\\" is absent from the comments list (Negative)\", async ({ request }) => {\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:45:29"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:50.723Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-3-AIT-3-Ve-a5d4c-e-list-is-exactly-500-Edge-\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                        "column": 29,
+                        "line": 45
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "eec3a7a8cd19fde575de-77f267dcae6f7904f1db",
+              "file": "suites/v0.1/AIT-3.spec.ts",
+              "line": 40,
+              "column": 7
+            },
+            {
+              "title": "Confirm the list is not empty, then verify \"naoexiste@teste.com\" is absent from the comments list (Negative)",
+              "ok": false,
+              "tags": [
+                "teste.com\""
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 181,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[1mMatcher error\u001b[22m: \u001b[31mreceived\u001b[39m value must be a number or bigint\n\nReceived has value: \u001b[31mundefined\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[1mMatcher error\u001b[22m: \u001b[31mreceived\u001b[39m value must be a number or bigint\n\nReceived has value: \u001b[31mundefined\u001b[39m\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:53:29",
+                        "location": {
+                          "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                          "column": 29,
+                          "line": 53
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 51 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 52 |\u001b[39m     \u001b[36mconst\u001b[39m comments \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 53 |\u001b[39m     expect(comments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 54 |\u001b[39m     \u001b[36mconst\u001b[39m matchingComments \u001b[33m=\u001b[39m comments\u001b[33m.\u001b[39mfilter((c\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39memail \u001b[33m===\u001b[39m \u001b[32m\"naoexiste@teste.com\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 55 |\u001b[39m     expect(matchingComments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 56 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                            "column": 29,
+                            "line": 53
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[1mMatcher error\u001b[22m: \u001b[31mreceived\u001b[39m value must be a number or bigint\n\nReceived has value: \u001b[31mundefined\u001b[39m\n\n  51 |     });\n  52 |     const comments = await response.json();\n> 53 |     expect(comments.length).toBeGreaterThan(0);\n     |                             ^\n  54 |     const matchingComments = comments.filter((c: any) => c.email === \"naoexiste@teste.com\");\n  55 |     expect(matchingComments.length).toBe(0);\n  56 |   });\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:53:29"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:51.512Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-3-AIT-3-Co-969e2-the-comments-list-Negative-\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                        "column": 29,
+                        "line": 53
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "eec3a7a8cd19fde575de-b1fa3e72268d54129d09",
+              "file": "suites/v0.1/AIT-3.spec.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "Confirm the list is not empty, then verify lowercase \"nikita@garfield.biz\" is absent due to case-sensitive matching (Negative)",
+              "ok": false,
+              "tags": [
+                "garfield.biz\""
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 435,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[1mMatcher error\u001b[22m: \u001b[31mreceived\u001b[39m value must be a number or bigint\n\nReceived has value: \u001b[31mundefined\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[1mMatcher error\u001b[22m: \u001b[31mreceived\u001b[39m value must be a number or bigint\n\nReceived has value: \u001b[31mundefined\u001b[39m\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:63:29",
+                        "location": {
+                          "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                          "column": 29,
+                          "line": 63
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 61 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 62 |\u001b[39m     \u001b[36mconst\u001b[39m comments \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m response\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 63 |\u001b[39m     expect(comments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 64 |\u001b[39m     \u001b[36mconst\u001b[39m matchingComments \u001b[33m=\u001b[39m comments\u001b[33m.\u001b[39mfilter((c\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39memail \u001b[33m===\u001b[39m \u001b[32m\"nikita@garfield.biz\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m     expect(matchingComments\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 66 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                            "column": 29,
+                            "line": 63
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\n\u001b[1mMatcher error\u001b[22m: \u001b[31mreceived\u001b[39m value must be a number or bigint\n\nReceived has value: \u001b[31mundefined\u001b[39m\n\n  61 |     });\n  62 |     const comments = await response.json();\n> 63 |     expect(comments.length).toBeGreaterThan(0);\n     |                             ^\n  64 |     const matchingComments = comments.filter((c: any) => c.email === \"nikita@garfield.biz\");\n  65 |     expect(matchingComments.length).toBe(0);\n  66 |   });\n    at C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts:63:29"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T15:42:52.364Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\workspace\\ai\\qa-orch-mcp-pw\\results\\v0.1\\20261221-154247\\artifacts\\suites-v0.1-AIT-3-AIT-3-Co-e4435-ensitive-matching-Negative-\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\workspace\\ai\\qa-orch-mcp-pw\\suites\\v0.1\\AIT-3.spec.ts",
+                        "column": 29,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "eec3a7a8cd19fde575de-32ce4d950317e8ed098e",
+              "file": "suites/v0.1/AIT-3.spec.ts",
+              "line": 58,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T15:42:47.858Z",
+    "duration": 42985.43,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}
