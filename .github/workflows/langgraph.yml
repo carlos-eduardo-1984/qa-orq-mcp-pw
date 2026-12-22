@@ -1,0 +1,185 @@
+name: LangGraph CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      graph:
+        description: LangGraph graph to execute
+        required: true
+        type: choice
+        options:
+          - full_pipeline
+          - manual_run
+        default: full_pipeline
+      version:
+        description: Suite version for manual_run (for example, v0.1.0)
+        required: false
+        type: string
+      bump:
+        description: Version bump for full_pipeline
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+        default: patch
+      jql:
+        description: Optional custom JQL for full_pipeline
+        required: false
+        type: string
+      deploy:
+        description: Deploy or publish the generated report
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  langgraph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Generate .env from GitHub secrets
+        shell: bash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QA_MODEL: ${{ secrets.QA_MODEL }}
+          JIRA_URL: ${{ secrets.JIRA_URL }}
+          JIRA_USERNAME: ${{ secrets.JIRA_USERNAME }}
+          JIRA_CLOUD_ID: ${{ secrets.JIRA_CLOUD_ID }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_PROJECT: ${{ secrets.JIRA_PROJECT }}
+          JIRA_LABEL: ${{ secrets.JIRA_LABEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: ${{ secrets.GITHUB_OWNER }}
+          GITHUB_REPO: ${{ secrets.GITHUB_REPO }}
+          GITHUB_BASE_BRANCH: ${{ secrets.GITHUB_BASE_BRANCH }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          API_URL: ${{ secrets.API_URL }}
+                    
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          names = [
+              "GEMINI_API_KEY",
+              "QA_MODEL",
+              "JIRA_URL",
+              "JIRA_USERNAME",
+              "JIRA_CLOUD_ID",
+              "JIRA_API_TOKEN",
+              "JIRA_PROJECT",
+              "JIRA_LABEL",
+              "GITHUB_TOKEN",
+              "GITHUB_OWNER",
+              "GITHUB_REPO",
+              "GITHUB_BASE_BRANCH",
+              "LANGSMITH_API_KEY",
+              "BASE_URL",
+              "API_URL"
+          ]
+          content = "\n".join(f"{name}={os.environ.get(name, '')}" for name in names)
+          Path(".env").write_text(content + "\n", encoding="utf-8")
+          PY
+
+      - name: Start, verify, and run selected LangGraph graph
+        shell: bash
+        env:
+          GRAPH_NAME: ${{ inputs.graph || 'full_pipeline' }}
+          GRAPH_VERSION: ${{ inputs.version || '' }}
+          GRAPH_BUMP: ${{ inputs.bump || 'patch' }}
+          GRAPH_JQL: ${{ inputs.jql || '' }}
+          GRAPH_DEPLOY: ${{ inputs.deploy || 'false' }}
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          graph = os.environ["GRAPH_NAME"]
+          deploy = os.environ["GRAPH_DEPLOY"].lower() == "true"
+
+          if graph == "full_pipeline":
+              graph_input = {
+                  "bump": os.environ["GRAPH_BUMP"],
+                  "deploy": deploy,
+                  "jql": os.environ["GRAPH_JQL"],
+              }
+          elif graph == "manual_run":
+              version = os.environ["GRAPH_VERSION"].strip()
+              if not version:
+                  raise SystemExit(
+                      "The version input is required when graph is manual_run."
+                  )
+              graph_input = {"version": version, "deploy": deploy}
+          else:
+              raise SystemExit(f"Unsupported graph: {graph}")
+
+          payload = {"assistant_id": graph, "input": graph_input}
+          Path("langgraph-run.json").write_text(
+              json.dumps(payload), encoding="utf-8"
+          )
+          print(f"Executing LangGraph graph: {graph}")
+          PY
+
+          langgraph dev \
+            --no-browser \
+            --no-reload \
+            --allow-blocking \
+            --port 2024 \
+            > langgraph.log 2>&1 &
+
+          LANGGRAPH_PID=$!
+          trap 'kill "$LANGGRAPH_PID" 2>/dev/null || true' EXIT
+
+          ready=false
+          for attempt in {1..60}; do
+            if curl --fail --silent --show-error \
+              http://127.0.0.1:2024/ok > /dev/null; then
+              ready=true
+              break
+            fi
+
+            if ! kill -0 "$LANGGRAPH_PID" 2>/dev/null; then
+              echo "LangGraph exited before becoming ready."
+              cat langgraph.log
+              exit 1
+            fi
+
+            sleep 2
+          done
+
+          if [ "$ready" != "true" ]; then
+            echo "LangGraph did not become ready within 120 seconds."
+            cat langgraph.log
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --request POST \
+            --header "Content-Type: application/json" \
+            --data-binary @langgraph-run.json \
+            http://127.0.0.1:2024/runs/wait
