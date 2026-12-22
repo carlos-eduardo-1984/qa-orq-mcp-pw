@@ -1,0 +1,10 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "python_version": "3.11",
+  "dependencies": ["."],
+  "graphs": {
+    "full_pipeline": "./src/qa_orchestrator/graphs/full_pipeline.py:graph",
+    "manual_run": "./src/qa_orchestrator/graphs/manual_run.py:graph"
+  },
+  "env": ".env"
+}

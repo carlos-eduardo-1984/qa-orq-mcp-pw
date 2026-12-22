@@ -1,0 +1,34 @@
+{
+  "jira": {
+    "transport": "stdio",
+    "command": "uvx",
+    "args": ["mcp-atlassian"],
+    "env": {
+      "JIRA_CLOUD_ID": "${JIRA_CLOUD_ID}",
+      "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+    }
+  },
+  "playwright": {
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@0.0.88",
+      "--headless",
+      "--isolated",
+      "--image-responses",
+      "omit",
+      "--timeout-action",
+      "3000",
+      "--timeout-navigation",
+      "15000",
+      "--timeout-settle",
+      "100"
+    ]
+  },
+  "github": {
+    "transport": "streamable_http",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "headers": { "Authorization": "Bearer ${GITHUB_TOKEN}" }
+  }
+}
