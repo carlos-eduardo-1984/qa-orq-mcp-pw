@@ -33,8 +33,7 @@ def adf_to_text(node: Any) -> str:
 
 def _check() -> None:
     missing = [n for n, v in (("JIRA_CLOUD_ID", settings.jira_cloud_id),
-                              ("JIRA_API_TOKEN", settings.jira_api_token),
-                              ("JIRA_USERNAME", settings.jira_username)) if not v]
+                              ("JIRA_API_TOKEN", settings.jira_api_token)) if not v]
     if missing:
         raise RuntimeError(f"Missing variables: {', '.join(missing)}")
 
@@ -56,7 +55,7 @@ async def search(jql: str, limit: int = 50) -> list[dict]:
     base = f"https://api.atlassian.com/ex/jira/{settings.jira_cloud_id}/rest/api/3"
     issues: list[dict] = []
     token: str | None = None
-    async with httpx.AsyncClient(auth=(settings.jira_username, settings.jira_api_token),
+    async with httpx.AsyncClient(auth=(settings.jira_api_token),
                                  headers={"Accept": "application/json"}, timeout=30) as c:
         while len(issues) < limit:
             body: dict[str, Any] = {"jql": jql, "fields": FIELDS,
@@ -65,8 +64,7 @@ async def search(jql: str, limit: int = 50) -> list[dict]:
                 body["nextPageToken"] = token
             r = await c.post(f"{base}/search/jql", json=body)
             if r.status_code in (401, 403):
-                raise RuntimeError(f"Jira denied access ({r.status_code}). Check JIRA_USERNAME, "
-                                   f"JIRA_API_TOKEN, JIRA_CLOUD_ID, and token scopes "
+                raise RuntimeError(f"JIRA_API_TOKEN, JIRA_CLOUD_ID, and token scopes "
                                    f"(read:jira-work). Response: {r.text[:200]}")
             r.raise_for_status()
             data = r.json()
